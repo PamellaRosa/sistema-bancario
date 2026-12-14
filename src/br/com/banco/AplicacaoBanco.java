@@ -18,6 +18,11 @@ public class AplicacaoBanco {
     }
 
     private Conta buscarConta(int numero) {
+        for (Conta conta : contas) {
+            if (conta.getNumero() == numero) {
+                return conta;
+            }
+        }
         return null;
     }
 
