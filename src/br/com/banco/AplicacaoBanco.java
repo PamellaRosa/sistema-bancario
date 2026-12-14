@@ -16,6 +16,14 @@ public class AplicacaoBanco {
     private void executar() {
         System.out.println("Esqueleto: menu ainda não implementado.");
     }
+        private Cliente buscarCliente(int id) {
+        for (Cliente cliente : clientes) {
+            if (cliente.getId() == id) {
+                return cliente;
+            }
+        }
+        return null;
+    }
 
     private Conta buscarConta(int numero) {
         for (Conta conta : contas) {
