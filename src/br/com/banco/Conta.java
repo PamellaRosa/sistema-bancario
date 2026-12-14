@@ -19,30 +19,26 @@ public class Conta {
     }
 
     public Cliente getTitular() {
-     return titular;
+        return titular;
     }
 
     public boolean depositar(BigDecimal valor) {
-        // saldo = saldo.add(valor);
-        // return true;
-        return false;
+         saldo = saldo.add(valor);
+         return true;
     }
 
     public boolean sacar(BigDecimal valor) {
-        // saldo = saldo.subtract(valor);
-        // return true;
-        return false;
+         saldo = saldo.subtract(valor);
+         return true;
     }
 
     public BigDecimal consultarSaldo() {
-        // return saldo;
-        return BigDecimal.ZERO;
+         return saldo;
     }
 
     public String descrever() {
-        // return "Conta " + numero + " - titular: " + titular.getNome()
-        // + " - saldo: " + saldo;
-        return null;
+         return "Conta " + numero + " - titular: " + titular.getNome()
+         + " - saldo: " + saldo;
     }
 
 }
