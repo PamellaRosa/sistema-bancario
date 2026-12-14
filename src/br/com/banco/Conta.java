@@ -15,13 +15,11 @@ public class Conta {
     }
 
     public int getNumero() {
-        // return numero;
-        return 0;
+        return numero;
     }
 
     public Cliente getTitular() {
-        // return titular;
-        return null;
+     return titular;
     }
 
     public boolean depositar(BigDecimal valor) {
