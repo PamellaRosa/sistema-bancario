@@ -10,21 +10,18 @@ public class Cliente {
         this.id = id;
         this.nome = nome;
         this.cpf = cpf;
-    }
+}
 
     public int getId() {
-        // return id;
-        return 0;
+         return id;
     }
 
     public String getNome() {
-        // return nome;
-        return null;
+         return nome;
     }
 
     public String getCpf() {
-        // return cpf;
-        return null;
+         return cpf;
     }
 
     public String descrever() {
