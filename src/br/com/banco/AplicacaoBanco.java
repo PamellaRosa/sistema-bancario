@@ -40,7 +40,7 @@ public class AplicacaoBanco {
     private void exibirMenu() {
         System.out.println();
         System.out.println("================================");
-        System.out.println("SISTEMA BANCÁRIO");
+        System.out.println("SISTEMA BANCÁRIO PAMELLA");
         System.out.println("================================");
         System.out.println();
         System.out.println("1 - Cadastrar cliente");
