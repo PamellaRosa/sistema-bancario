@@ -13,23 +13,20 @@ public class Cliente {
     }
 
     public int getId() {
-        // return id;
-        return 0;
+        return id;
     }
 
     public String getNome() {
-        // return nome;
-        return null;
+        return nome;
     }
 
     public String getCpf() {
-        // return cpf;
-        return null;
+        return cpf;
     }
 
     public String descrever() {
-        // return "Cliente " + id + " - " + nome + " - CPF " + cpf;
-        return null;
+         return "Cliente " + id + " - " + nome + " - CPF " + cpf;
+
     }
 
 }
