@@ -30,6 +30,7 @@ public class AplicacaoBanco {
                 case 4 -> consultarConta();
                 case 5 -> depositar();
                 case 6 -> sacar();
+                case 7 -> transferirPeloMenu();
                 case 0 -> System.out.println("Encerrando o sistema.");
                 default -> System.out.println("Opção inválida.");
             }
@@ -115,7 +116,17 @@ public class AplicacaoBanco {
         }
     }
 
-    
+    private void transferirPeloMenu() {
+        int origem = lerInteiro("Conta de origem: ");
+        int destino = lerInteiro("Conta de destino: ");
+        BigDecimal valor = lerValor("Valor: ");
+        if (transferir(origem, destino, valor)) {
+            System.out.println("Transferência realizada.");
+        } else {
+            System.out.println("Transferência não realizada.");
+        }
+    }
+
     private Cliente buscarCliente(int id) {
         for (Cliente cliente : clientes) {
             if (cliente.getId() == id) {
@@ -132,6 +143,26 @@ public class AplicacaoBanco {
             }
         }
         return null;
+    }
+
+    private boolean transferir(int contaOrigem, int contaDestino, BigDecimal valor) {
+        Conta origem = buscarConta(contaOrigem);
+        Conta destino = buscarConta(contaDestino);
+        if (origem == null || destino == null) {
+            System.out.println("Conta de origem ou de destino não encontrada.");
+            return false;
+        }
+        if (origem == destino) {
+            System.out.println("Origem e destino devem ser contas diferentes.");
+            return false;
+        }
+        // Saca primeiro: se falhar, nada foi alterado em nenhuma das contas.
+        if (!origem.sacar(valor)) {
+            System.out.println("Valor inválido ou saldo insuficiente na origem.");
+            return false;
+        }
+        destino.depositar(valor);
+        return true;
     }
 
     private String lerTexto(String rotulo) {
