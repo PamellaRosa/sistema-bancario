@@ -30,7 +30,6 @@ public class AplicacaoBanco {
                 case 4 -> consultarConta();
                 case 5 -> depositar();
                 case 6 -> sacar();
-                case 7 -> transferirPeloMenu();
                 case 0 -> System.out.println("Encerrando o sistema.");
                 default -> System.out.println("Opção inválida.");
             }
@@ -116,13 +115,7 @@ public class AplicacaoBanco {
         }
     }
 
-    private void transferirPeloMenu() {
-        int origem = lerInteiro("Conta de origem: ");
-        int destino = lerInteiro("Conta de destino: ");
-        BigDecimal valor = lerValor("Valor: ");
-        System.out.println("Implementar Transferência .");
-    }
-
+    
     private Cliente buscarCliente(int id) {
         for (Cliente cliente : clientes) {
             if (cliente.getId() == id) {
